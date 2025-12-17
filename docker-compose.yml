@@ -1,0 +1,30 @@
+services:
+  mysql:
+    image: mysql
+    container_name: madara
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: mydatabase
+      MYSQL_USER: pavanp
+      MYSQL_PASSWORD: Pavan@2001
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+    networks:
+      - rental
+  redis:
+    image: redis:latest
+    container_name: redis_server
+    restart: always
+    ports:
+      - "6379:6379"
+    networks:
+      - rental
+
+volumes:
+  mysql_data:
+
+networks:
+  rental:
